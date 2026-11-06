@@ -30,7 +30,7 @@ export const Brand: GlobalConfig = {
               filterOptions: { mimeType: { contains: "audio" } },
               admin: {
                 description:
-                  "MP3, M4A or OGG, played on a loop on every page. Browsers start it at the visitor's first click or tap; a button in the corner turns it off. Leave empty for silence.",
+                  "MP3, M4A or OGG, played once per visit. Browsers start it at the visitor's first click or tap; a button in the corner turns it off. Leave empty for silence.",
               },
             },
           ],
