@@ -30,8 +30,37 @@ export const Brand: GlobalConfig = {
               filterOptions: { mimeType: { contains: "audio" } },
               admin: {
                 description:
-                  "MP3, M4A or OGG, played on a loop on every page. Browsers start it at the visitor's first click or tap; a button in the corner turns it off. Leave empty for silence.",
+                  "MP3, M4A or OGG, played once per visit. Browsers start it at the visitor's first click or tap; a button in the corner turns it off. Leave empty for silence.",
               },
+            },
+          ],
+        },
+        {
+          label: "Sign-up popup",
+          description: "Shown to visitors who are not signed in, 20 seconds after they open the site.",
+          fields: [
+            { name: "signupPopupEnabled", label: "Show the popup", type: "checkbox", defaultValue: true },
+            {
+              name: "signupPopupImage",
+              label: "Image",
+              type: "upload",
+              relationTo: "media",
+              filterOptions: { mimeType: { contains: "image" } },
+              admin: { description: "Left side of the popup. Leave empty for text only." },
+            },
+            {
+              name: "signupPopupTitle",
+              label: "Heading",
+              type: "text",
+              localized: true,
+              admin: { description: "Leave empty for the default text." },
+            },
+            {
+              name: "signupPopupText",
+              label: "Text",
+              type: "textarea",
+              localized: true,
+              admin: { description: "Leave empty for the default text." },
             },
           ],
         },

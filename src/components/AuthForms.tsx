@@ -37,16 +37,25 @@ function Field({
   name,
   type = "text",
   autoComplete,
+  defaultValue,
 }: {
   label: string;
   name: string;
   type?: string;
   autoComplete?: string;
+  defaultValue?: string;
 }) {
   return (
     <label className="block">
       <span className={LABEL}>{label}</span>
-      <input name={name} type={type} required autoComplete={autoComplete} className="input-brand" />
+      <input
+        name={name}
+        type={type}
+        required
+        autoComplete={autoComplete}
+        defaultValue={defaultValue}
+        className="input-brand"
+      />
     </label>
   );
 }
@@ -102,7 +111,7 @@ export function LoginForm({ resetDone = false }: { resetDone?: boolean }) {
   );
 }
 
-export function RegisterForm() {
+export function RegisterForm({ email }: { email?: string }) {
   const { t, path } = useI18n();
   const { onSubmit, pending, error } = useAuthSubmit(register);
 
@@ -113,7 +122,7 @@ export function RegisterForm() {
 
       <form onSubmit={onSubmit} className="mt-10 space-y-5">
         <Field label={t("auth.register.name")} name="name" autoComplete="name" />
-        <Field label={t("auth.email")} name="email" type="email" autoComplete="email" />
+        <Field label={t("auth.email")} name="email" type="email" autoComplete="email" defaultValue={email} />
         <Field
           label={t("auth.password")}
           name="password"

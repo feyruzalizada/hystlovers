@@ -18,6 +18,7 @@ import * as migration_20261106_163731_image_border from './20261106_163731_image
 import * as migration_20261106_164839_slide_video from './20261106_164839_slide_video';
 import * as migration_20261106_171920_background_audio from './20261106_171920_background_audio';
 import * as migration_20261109_101153_kapital_payment from './20261109_101153_kapital_payment';
+import * as migration_20261209_120914_signup_popup from './20261209_120914_signup_popup';
 
 export const migrations = [
   {
@@ -118,6 +119,11 @@ export const migrations = [
   {
     up: migration_20261109_101153_kapital_payment.up,
     down: migration_20261109_101153_kapital_payment.down,
-    name: '20261109_101153_kapital_payment'
+    name: '20261109_101153_kapital_payment',
+  },
+  {
+    up: migration_20261209_120914_signup_popup.up,
+    down: migration_20261209_120914_signup_popup.down,
+    name: '20261209_120914_signup_popup'
   },
 ];

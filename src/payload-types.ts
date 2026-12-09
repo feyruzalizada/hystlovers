@@ -1283,9 +1283,22 @@ export interface Brand {
    */
   announcement?: string | null;
   /**
-   * MP3, M4A or OGG, played on a loop on every page. Browsers start it at the visitor's first click or tap; a button in the corner turns it off. Leave empty for silence.
+   * MP3, M4A or OGG, played once per visit. Browsers start it at the visitor's first click or tap; a button in the corner turns it off. Leave empty for silence.
    */
   backgroundAudio?: (number | null) | Media;
+  signupPopupEnabled?: boolean | null;
+  /**
+   * Left side of the popup. Leave empty for text only.
+   */
+  signupPopupImage?: (number | null) | Media;
+  /**
+   * Leave empty for the default text.
+   */
+  signupPopupTitle?: string | null;
+  /**
+   * Leave empty for the default text.
+   */
+  signupPopupText?: string | null;
   homeLabel?: string | null;
   homeText?: string | null;
   homeButton?: string | null;
@@ -1429,6 +1442,10 @@ export interface SettingsSelect<T extends boolean = true> {
 export interface BrandSelect<T extends boolean = true> {
   announcement?: T;
   backgroundAudio?: T;
+  signupPopupEnabled?: T;
+  signupPopupImage?: T;
+  signupPopupTitle?: T;
+  signupPopupText?: T;
   homeLabel?: T;
   homeText?: T;
   homeButton?: T;
