@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { backgroundAudioUrl, getBrand, getShop, getSiteTexts } from "@/lib/cms";
+import { backgroundAudioUrl, getBrand, getShop, getSiteTexts, signupPopupImageUrl } from "@/lib/cms";
 import { isLocale, locales } from "@/lib/i18n";
 import { I18nProvider } from "@/components/I18nProvider";
 import { FormValidation } from "@/components/FormValidation";
@@ -11,6 +11,7 @@ import CartDrawer from "@/components/CartDrawer";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackgroundAudio from "@/components/BackgroundAudio";
+import SignupPopup from "@/components/SignupPopup";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -65,6 +66,13 @@ export default async function LocaleLayout({
               <CartDrawer />
               <FormValidation />
               {backgroundAudioUrl(brand) && <BackgroundAudio src={backgroundAudioUrl(brand)!} />}
+              {brand.signupPopupEnabled !== false && (
+                <SignupPopup
+                  image={signupPopupImageUrl(brand)}
+                  title={brand.signupPopupTitle ?? null}
+                  text={brand.signupPopupText ?? null}
+                />
+              )}
             </CartProvider>
           </ShopProvider>
         </I18nProvider>

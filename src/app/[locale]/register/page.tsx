@@ -19,9 +19,16 @@ export async function generateMetadata({
   return { title: t("auth.register.title"), alternates: localeAlternates("/register") };
 }
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ email?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const { email } = await searchParams;
   if (!isLocale(locale)) notFound();
   if (await getCustomer()) redirect(localePath(locale, "/account"));
-  return <RegisterForm />;
+  return <RegisterForm email={typeof email === "string" ? email : undefined} />;
 }

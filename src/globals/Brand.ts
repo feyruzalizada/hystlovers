@@ -36,6 +36,35 @@ export const Brand: GlobalConfig = {
           ],
         },
         {
+          label: "Sign-up popup",
+          description: "Shown to visitors who are not signed in, 20 seconds after they open the site.",
+          fields: [
+            { name: "signupPopupEnabled", label: "Show the popup", type: "checkbox", defaultValue: true },
+            {
+              name: "signupPopupImage",
+              label: "Image",
+              type: "upload",
+              relationTo: "media",
+              filterOptions: { mimeType: { contains: "image" } },
+              admin: { description: "Left side of the popup. Leave empty for text only." },
+            },
+            {
+              name: "signupPopupTitle",
+              label: "Heading",
+              type: "text",
+              localized: true,
+              admin: { description: "Leave empty for the default text." },
+            },
+            {
+              name: "signupPopupText",
+              label: "Text",
+              type: "textarea",
+              localized: true,
+              admin: { description: "Leave empty for the default text." },
+            },
+          ],
+        },
+        {
           label: "Homepage",
           description: "The text block under the product sections.",
           fields: [

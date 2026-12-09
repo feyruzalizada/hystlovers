@@ -193,6 +193,11 @@ export function backgroundAudioUrl(brand: Brand): string | null {
   return mediaUrl(brand.backgroundAudio as Related<Media>);
 }
 
+/** The sign-up popup's image, if one is set. */
+export function signupPopupImageUrl(brand: Brand): string | null {
+  return mediaUrl(brand.signupPopupImage as Related<Media>);
+}
+
 export const getBrand = cache(async (locale: Locale): Promise<Brand> => {
   const payload = await payloadClient();
   return payload.findGlobal({ slug: "brand", locale });
